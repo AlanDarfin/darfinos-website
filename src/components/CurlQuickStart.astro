@@ -9,13 +9,14 @@ const commands = [
   { label: t('Check distribution', 'Verificar distribuição'), command: bootstrapCommand + ' -s -- --bash --distribution' },
   { label: 'CachyOS', command: bootstrapCommand + ' -s -- --preset cachyos' },
   { label: 'Omarchy', command: bootstrapCommand + ' -s -- --preset omarchy' },
+  { label: 'Termux · Android', command: 'pkg install curl tar python\n' + bootstrapCommand + ' -s -- --preset termux' },
   { label: t('Download for review', 'Baixar para revisar'), command: 'curl -fsSLo install.sh ' + bootstrapUrl + '\nless install.sh\nbash install.sh' },
 ];
 ---
 <section class="curl-start card" aria-label={t('Install with curl', 'Instalação via curl')}>
   <p class="section-kicker mb-3">// CURL · QUICK START</p>
   <h2 class="text-xl font-bold mb-3">{t('One command. Your choice of modules.', 'Um comando. Os módulos que você escolher.')}</h2>
-  <p class="text-gray-400 text-sm mb-4">{t('Open the installer on Arch Linux, CachyOS or Omarchy. The TUI asks for review before installing packages.', 'Abra o instalador no Arch Linux, CachyOS ou Omarchy. A TUI pede revisão antes de instalar pacotes.')}</p>
+  <p class="text-gray-400 text-sm mb-4">{t('Open the installer on Arch Linux, CachyOS, Omarchy or native Termux (terminal-only). The TUI asks for review before installing packages.', 'Abra o instalador no Arch Linux, CachyOS, Omarchy ou Termux nativo (apenas terminal). A TUI pede revisão antes de instalar pacotes.')}</p>
   {(compact ? commands.slice(0, 1) : commands).map(item => (
     <div class="curl-command">
       <p class="text-sm font-bold mb-2">{item.label}</p>
