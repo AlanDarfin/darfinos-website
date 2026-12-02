@@ -1,4 +1,5 @@
 ---
+import CurlQuickStart from '../../components/CurlQuickStart.astro';
 import Base from '../../layouts/Base.astro';
 import { githubUrl, sourceZipUrl } from '../../lib/config';
 const commands = [
@@ -35,7 +36,8 @@ const commands = [
 
     <section id="requirements" class="card doc-card">
       <p class="section-kicker">01 / REQUIREMENTS</p>
-      <h2>Start with a working Arch installation.</h2>
+      <h2>Start with Arch, CachyOS, Omarchy or native Termux.</h2>
+      <CurlQuickStart lang="en" />
       <p>DarfinOS is not a Linux distribution, bootable installer or ISO. It is a modular post-install customization project for Arch Linux and compatible pacman-based systems.</p>
       <ul class="list-disc pl-6 text-gray-300 space-y-2 mt-4">
         <li>Arch Linux or a compatible system with <code>pacman</code>.</li>

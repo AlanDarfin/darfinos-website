@@ -1,4 +1,5 @@
 ---
+import CurlQuickStart from './CurlQuickStart.astro';
 import BrandMark from './BrandMark.astro';
 import LabImage from './LabImage.astro';
 import { siteConfig, githubUrl, sourceZipUrl } from '../lib/config';
@@ -75,7 +76,7 @@ const workflow = [
 
   <section class="labs-banner home-container" id="labs" aria-labelledby="labs-heading"><div class="labs-panel"><LabImage id="windowmaker" locale={locale} /><div class="labs-copy"><p class="home-eyebrow">04 / DARFINOS LABS</p><h2 id="labs-heading">{t('Curiosity is a feature.', 'Curiosidade também é recurso.')}</h2><p>{t('Tiling desktops, retro interfaces, portable environments and a few less ordinary Linux ideas. Independent projects, with a direct line to their creators.', 'Desktops em mosaico, interfaces retrô, ambientes portáteis e algumas ideias pouco convencionais para o Linux. Projetos independentes, com acesso direto aos seus criadores.')}</p><a class="text-link" href={path('/labs/')}>{t('Step into the lab', 'Entre no laboratório')} <span aria-hidden="true">→</span></a></div></div></section>
 
-  <section class="home-section home-container start-section" id="downloads" aria-labelledby="start-heading"><p class="home-eyebrow">{t('YOUR NEXT COMMAND', 'SEU PRÓXIMO COMANDO')}</p><h2 id="start-heading">{t('Start with the source.', 'Comece pelo código.')}<br/><span>{t('Make it your own.', 'Deixe com a sua cara.')}</span></h2><p class="start-description">{t('Start from an existing Arch Linux installation. Read the guide, prepare your backups and explore the current development code. DarfinOS does not provide an ISO or a stable release yet.', 'Comece com uma instalação existente do Arch Linux. Leia o guia, prepare seus backups e explore o código em desenvolvimento. O DarfinOS ainda não oferece ISO ou release estável.')}</p><div class="start-actions"><a class="btn btn-primary" href={path('/docs/')}>{t('Open the installation guide', 'Abrir o guia de instalação')} <span aria-hidden="true">→</span></a><a class="btn btn-outline" href={sourceZipUrl}>{t('Download source ZIP', 'Baixar código ZIP')} <span aria-hidden="true">↓</span></a></div><div class="start-links"><a href={path('/downloads/')}>{t('Downloads & release status', 'Downloads e estado das versões')} →</a><span aria-hidden="true">/</span><a href={siteConfig.supportUrl} target="_blank" rel="noopener noreferrer">{t('Questions or ideas? Open an issue', 'Dúvidas ou ideias? Abra uma issue')} →</a></div></section>
+  <section class="home-section home-container start-section" id="downloads" aria-labelledby="start-heading"><p class="home-eyebrow">{t('YOUR NEXT COMMAND', 'SEU PRÓXIMO COMANDO')}</p><h2 id="start-heading">{t('Start with the source.', 'Comece pelo código.')}<br/><span>{t('Make it your own.', 'Deixe com a sua cara.')}</span></h2><p class="start-description">{t('Start from an existing Arch Linux installation. Read the guide, prepare your backups and explore the current development code. DarfinOS does not provide an ISO or a stable release yet.', 'Comece com uma instalação existente do Arch Linux. Leia o guia, prepare seus backups e explore o código em desenvolvimento. O DarfinOS ainda não oferece ISO ou release estável.')}</p><div class="start-actions"><a class="btn btn-primary" href={path('/docs/')}>{t('Open the installation guide', 'Abrir o guia de instalação')} <span aria-hidden="true">→</span></a><a class="btn btn-outline" href={sourceZipUrl}>{t('Download source ZIP', 'Baixar código ZIP')} <span aria-hidden="true">↓</span></a></div><CurlQuickStart lang={locale} compact /><div class="start-links"><a href={path('/downloads/')}>{t('Downloads & release status', 'Downloads e estado das versões')} →</a><span aria-hidden="true">/</span><a href={siteConfig.supportUrl} target="_blank" rel="noopener noreferrer">{t('Questions or ideas? Open an issue', 'Dúvidas ou ideias? Abra uma issue')} →</a></div></section>
 
   <dialog class="image-dialog" aria-labelledby="image-dialog-title"><div class="dialog-inner"><div class="dialog-toolbar"><h2 id="image-dialog-title"></h2><button type="button" data-image-close aria-label={t('Close enlarged image', 'Fechar imagem ampliada')}>{t('Close', 'Fechar')} <span aria-hidden="true">×</span></button></div><img data-dialog-image src="/screenshots/tui.png" alt=""/></div></dialog>
 </div>
@@ -191,4 +192,24 @@ h1{font-size:clamp(3rem,6.1vw,5.5rem);line-height:1.03;font-weight:800;letter-sp
   box-shadow: 3px 3px 0 #302c21;
 }
 .home-gallery-card figcaption { border-top: 2px solid #836d2a; }
+
+/* Match the blog's manuscript headings without sacrificing technical legibility. */
+.home h1,.home h2,.home h3,.hero-copy h1 > span,.home-section-header h2 > span {
+  font-family: var(--darfin-ink-font); font-weight:400; letter-spacing:-.035em; line-height:1.16;
+}
+.home .home-eyebrow,.hero-guide,.gallery-filter,.gallery-count,.text-link,.preset-tag,.start-links {
+  font-family:var(--darfin-label-font);font-weight:400;letter-spacing:.055em;
+}
+.home .home-eyebrow{font-size:.84rem}
+.home .text-link,.home .hero-guide{font-size:.94rem}
+.home .gallery-filter{font-size:.85rem}
+.home .workflow-card h3,.home .preset-card h3,.home .home-gallery-card h3{font-size:1.3rem}
+.home .hero-description,.home .section-intro,.home .start-description{line-height:1.85}
+.home .hero-copy h1 > span{transform:rotate(-1deg)}
+@media(max-width:540px){
+  .home h1{font-size:clamp(2.75rem,10vw,3.5rem);line-height:1.16}
+  .home .home-eyebrow{font-size:.72rem}
+  .home .workflow-card h3,.home .preset-card h3{font-size:1.12rem}
+  .home .hero-guide,.home .text-link{font-size:.82rem}
+}
 </style>

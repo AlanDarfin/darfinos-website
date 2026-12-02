@@ -74,4 +74,15 @@ for (const [prefix, attribute] of [['', 'data-lab-card'], ['pt-br/', 'data-labs-
     page.includes('https://wiki.trinitydesktop.org/Arch_Trinity_Repository_Installation_Instructions'),
     'Trinity command and upstream instructions: /' + prefix + 'labs/');
 }
+
+
+for (const prefix of ['', 'pt-br/']) {
+  for (const route of ['', 'downloads/', 'docs/']) {
+    const file = 'dist/' + prefix + route + 'index.html';
+    const html = existsSync(file) ? readFileSync(file, 'utf8') : '';
+    verify(html.includes('https://raw.githubusercontent.com/AlanDarfin/DarfinOS/main/install.sh') && html.includes('data-curl-copy'), 'curl bootstrap and copy control: /' + prefix + route);
+    verify(html.includes('Coming+Soon'), 'blog typography: /' + prefix + route);
+    if (route) verify(html.includes('--preset termux'), 'Termux command: /' + prefix + route);
+  }
+}
 if (errors) process.exitCode = 1;
