@@ -1,4 +1,5 @@
 ---
+import CurlQuickStart from './CurlQuickStart.astro';
 import { githubUrl, sourceZipUrl } from '../lib/config';
 const { lang = 'en' } = Astro.props;
 const pt = lang === 'pt-BR';
@@ -33,6 +34,7 @@ const docsHref = pt ? '/pt-br/docs/' : '/docs/';
   </div>
 </section>
 <section class="max-w-6xl mx-auto px-5 py-16 md:py-20">
+  <CurlQuickStart lang={pt ? "pt-BR" : "en"} />
   <div class="grid lg:grid-cols-2 gap-6">
     <article class="card">
       <p class="section-kicker mb-3">// MAIN · DEVELOPMENT SOURCE</p>

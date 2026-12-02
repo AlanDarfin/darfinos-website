@@ -107,3 +107,30 @@ pre{tab-size:2}
 }
 .card { border-radius: 4px 10px 4px 7px; box-shadow: 3px 3px 0 #302c21; }
 .site-footer { border-top: 2px solid #665629; }
+
+/* Darfin editorial identity: same heading/label families as the blog.
+   Keep the site's existing colors and use readable sans/mono for technical text. */
+:root {
+  --darfin-ink-font: "Coming Soon", Schoolbell, "Trebuchet MS", sans-serif;
+  --darfin-label-font: Schoolbell, "Coming Soon", "Trebuchet MS", sans-serif;
+  --darfin-ui: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --darfin-mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+body {font-family:var(--darfin-ui)}
+h1,h2,h3,.section-heading,.doc-card h2,.step-card h3 {
+  font-family:var(--darfin-ink-font);font-weight:400;letter-spacing:-.025em;line-height:1.25;
+}
+.brand,.desktop-links,.mobile-links,.section-kicker,.btn,.filter-btn,.feature-label,.faq summary,
+.site-footer a,.code-panel button,.terminal-label,.terminal-note {
+  font-family:var(--darfin-label-font);font-weight:400;letter-spacing:.025em;
+}
+.brand {font-size:1.65rem}
+.desktop-links {font-size:1rem}
+.btn {font-size:1.04rem}
+.section-kicker {font-size:.85rem;letter-spacing:.09em}
+.doc-card h2 {font-size:1.7rem}
+pre,code,kbd,samp,.mono {font-family:var(--darfin-mono)}
+.doc-card p,.section-lead,.step-card p {line-height:1.8}
+@media(max-width:1100px){.desktop-links{font-size:.88rem}}
+@media(max-width:1000px){.brand{font-size:1.35rem}}
+@media(max-width:640px){.btn{font-size:.98rem}.section-heading{line-height:1.2}.section-kicker{font-size:.76rem}}
