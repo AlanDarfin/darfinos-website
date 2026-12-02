@@ -74,7 +74,6 @@ for (const [prefix, attribute] of [['', 'data-lab-card'], ['pt-br/', 'data-labs-
     page.includes('https://wiki.trinitydesktop.org/Arch_Trinity_Repository_Installation_Instructions'),
     'Trinity command and upstream instructions: /' + prefix + 'labs/');
 }
-if (errors) process.exitCode = 1;
 
 for (const prefix of ['', 'pt-br/']) {
   for (const route of ['', 'downloads/', 'docs/']) {
@@ -83,3 +82,5 @@ for (const prefix of ['', 'pt-br/']) {
     verify(html.includes('https://raw.githubusercontent.com/AlanDarfin/DarfinOS/main/install.sh') && html.includes('data-curl-copy'), 'curl bootstrap and copy control: /' + prefix + route);
   }
 }
+
+if (errors) process.exitCode = 1;
