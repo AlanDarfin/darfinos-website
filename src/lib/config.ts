@@ -54,3 +54,6 @@ export const siteConfig = {
 export const githubUrl = `https://github.com/${siteConfig.githubRepo}`;
 export const releaseUrl = `${githubUrl}/releases`;
 export const sourceZipUrl = `${githubUrl}/archive/refs/heads/main.zip`;
+
+export const bootstrapUrl = 'https://raw.githubusercontent.com/AlanDarfin/DarfinOS/main/install.sh';
+export const bootstrapCommand = 'curl -fsSL ' + bootstrapUrl + ' | bash';

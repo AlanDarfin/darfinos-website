@@ -1,0 +1,48 @@
+---
+import { bootstrapUrl, bootstrapCommand } from '../lib/config';
+interface Props { lang?: 'en' | 'pt-BR'; compact?: boolean }
+const { lang = 'en', compact = false } = Astro.props;
+const pt = lang === 'pt-BR';
+const t = (en: string, br: string) => pt ? br : en;
+const commands = [
+  { label: t('Open TUI', 'Abrir TUI'), command: bootstrapCommand },
+  { label: t('Check distribution', 'Verificar distribuição'), command: bootstrapCommand + ' -s -- --bash --distribution' },
+  { label: 'CachyOS', command: bootstrapCommand + ' -s -- --preset cachyos' },
+  { label: 'Omarchy', command: bootstrapCommand + ' -s -- --preset omarchy' },
+  { label: t('Download for review', 'Baixar para revisar'), command: 'curl -fsSLo install.sh ' + bootstrapUrl + '\nless install.sh\nbash install.sh' },
+];
+---
+<section class="curl-start card" aria-label={t('Install with curl', 'Instalação via curl')}>
+  <p class="section-kicker mb-3">// CURL · QUICK START</p>
+  <h2 class="text-xl font-bold mb-3">{t('One command. Your choice of modules.', 'Um comando. Os módulos que você escolher.')}</h2>
+  <p class="text-gray-400 text-sm mb-4">{t('Open the installer on Arch Linux, CachyOS or Omarchy. The TUI asks for review before installing packages.', 'Abra o instalador no Arch Linux, CachyOS ou Omarchy. A TUI pede revisão antes de instalar pacotes.')}</p>
+  {(compact ? commands.slice(0, 1) : commands).map(item => (
+    <div class="curl-command">
+      <p class="text-sm font-bold mb-2">{item.label}</p>
+      <div class="curl-code"><pre><code>{item.command}</code></pre><button type="button" data-curl-copy={item.command} data-done={t('Copied', 'Copiado')} data-failed={t('Select and copy', 'Selecione e copie')}>{t('Copy', 'Copiar')}</button></div>
+    </div>
+  ))}
+  <p class="text-gray-400 text-xs leading-relaxed mt-4">{t('Development code, not a stable release. Requires Bash, curl, tar and Python 3 with curses for the TUI. Run as a regular user, never with sudo. Review the remote source first.', 'Código em desenvolvimento, não uma versão estável. Requer Bash, curl, tar e Python 3 com curses para a TUI. Execute como usuário comum, nunca com sudo. Revise o código remoto antes.')}</p>
+  <div class="flex flex-wrap gap-4 mt-4"><a class="text-electric underline text-sm" href={bootstrapUrl}>{t('Inspect bootstrap source', 'Inspecionar bootstrap')} ↗</a>{compact && <a class="text-electric underline text-sm" href={pt ? '/pt-br/downloads/' : '/downloads/'}>{t('More commands', 'Mais comandos')} ↗</a>}</div>
+</section>
+<style>
+.curl-start {text-align:left;margin-block:1.25rem;}
+.curl-command + .curl-command {margin-top:1rem;}
+.curl-code {display:flex;align-items:center;gap:.6rem;border:1px solid #ffffff20;border-radius:8px;background:#101216;padding:.6rem .8rem;min-width:0;}
+.curl-code pre {flex:1;min-width:0;overflow-x:auto;margin:0;font-size:.75rem;line-height:1.65;color:#f5f5f5;}
+.curl-code button {font-size:.7rem;border:1px solid #ffcb2e70;color:#ffcb2e;padding:.4rem .65rem;border-radius:5px;flex-shrink:0;}
+.curl-code button:focus-visible {outline:2px solid #ffcb2e;}
+@media(max-width:540px){.curl-code {align-items:stretch;flex-direction:column}.curl-code button{align-self:flex-end}}
+</style>
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-curl-copy]').forEach(button => {
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(button.dataset.curlCopy || '');
+        button.textContent = button.dataset.done || 'Copied';
+      } catch {
+        button.textContent = button.dataset.failed || 'Select and copy';
+      }
+    });
+  });
+</script>
