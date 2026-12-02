@@ -68,7 +68,7 @@ shots={}
 pid, fd = start(['python3','DarfinOSInstallScript-TUI.py','--local','--dry-run','--preset','desktop'])
 try:
     screen=read(fd)
-    # Inspect the newly added Xfce stage while retaining the desktop preset.
+    # Inspect a stage while retaining the desktop preset.
     os.write(fd,b'j'*16)
     screen+=read(fd)
     shots['tui']=screen.decode('utf-8')
@@ -174,7 +174,7 @@ try {
       return Array.from({ length: terminal.rows }, (_, i) => terminal.buffer.active.getLine(i)?.translateToString(true) || '').join('\n');
     });
     if (!text.includes('DARFINOS') && !text.includes('DarfinOS') && !text.includes('PRESETS OFICIAIS')) throw new Error(`Empty capture: ${name}`);
-    if (name === 'tui' && (!/\d+\/\d+ ETAPAS/.test(text) || !text.includes('XFCE'))) throw new Error('TUI did not reach current stage inspection');
+    if (name === 'tui' && (!/\d+\/\d+ ETAPAS/.test(text) || !text.includes('INSPEÇÃO DA ETAPA'))) throw new Error('TUI did not reach current stage inspection');
     if (name === 'terminal' && (!text.includes('retro') || !text.includes('OK: estrutura'))) throw new Error('CLI commands did not finish');
     console.log(`${name}.png: captured real terminal at ${cols}x${shotRows}`);
   }

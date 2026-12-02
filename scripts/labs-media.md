@@ -24,4 +24,4 @@ documentation are labeled separately from application screenshots.
 | `metapac.webp` | Illustration of the declarative workflow documented by [Metapac](https://github.com/ripytide/metapac#readme). |
 | `xomposite.webp` | Illustration of build and configuration information from [Xomposite](https://github.com/demostenex/xomposite#readme). |
 | `wayback.webp` | Illustration of the architecture documented by [Wayback](https://wayback.freedesktop.org/). |
-| `fastfetch.webp` | ANSI output from Fastfetch 2.71.0 using the unmodified DarfinOS config and logo at [installer commit d7afa96](https://github.com/AlanDarfin/DarfinOS/tree/d7afa963912c2cc7b60d182b2383f803b5afb936/Fastfetch). The machine details are from the disposable capture environment, not an installed DarfinOS desktop. |
+| `fastfetch.webp` | Fastfetch 2.72.0 output from the official Arch bootstrap (2026-12-01), using the [DarfinOS config and original PNG](https://github.com/AlanDarfin/DarfinOS/tree/c370c71736ea208ae6cad247361b6ab3657c8cc3/Fastfetch). The PNG is displayed alongside the captured text to avoid terminal character-art distortion. |

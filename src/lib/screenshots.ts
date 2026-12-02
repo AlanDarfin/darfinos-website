@@ -40,6 +40,23 @@ export const screenshots: Screenshot[] = [
       linkText: 'Explore the TUI',
     },
   },
+  {
+    id: 'i3-notebook', src: '/screenshots/i3-notebook.png', category: 'darfinos', width: 1280, height: 720,
+    url: `${repository}/blob/main/docs/CUSTOMIZATION.md#i3-notebook-720p`,
+    pt: {
+      url: `${repository}/blob/main/docs/pt-BR/CUSTOMIZATION.md#i3-notebook-720p`,
+      alt: 'Desktop i3 com a barra superior amarela e o papel de parede grafite do DarfinOS',
+      title: 'O i3 em 720p.', label: 'DARFINOS / NOTEBOOK',
+      caption: 'O perfil Notebook em uma sessão X11 de 1280 × 720, como aparece no guia de personalização.',
+      linkText: 'Abrir o guia do perfil',
+    },
+    en: {
+      alt: 'i3 desktop with the yellow top bar and graphite DarfinOS wallpaper',
+      title: 'i3 at 720p.', label: 'DARFINOS / NOTEBOOK',
+      caption: 'The Notebook profile in a 1280 × 720 X11 session from the customization guide.',
+      linkText: 'Open the profile guide',
+    },
+  },
   fastfetchScreenshot,
   {
     id: 'control-center', src: '/screenshots/control-center.png', category: 'darfinos', width: 1296, height: 838,

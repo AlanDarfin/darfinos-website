@@ -9,7 +9,7 @@ const pt = locale === 'pt-BR';
 const path = (route: string) => (pt ? '/pt-br' : '') + route;
 const t = (en: string, br: string) => pt ? br : en;
 const gallery = pt ? siteConfig.screenshots : englishGallery;
-const tuiShot = gallery.find(shot => shot.src.endsWith('/tui.png'));
+const notebookShot = gallery.find(shot => shot.id === 'i3-notebook')!;
 const labsRoute = path('/labs/');
 const category = (shot: typeof gallery[number]) => ('category' in shot ? shot.category : undefined) || (/terminal|tui|control-center/.test(shot.src) ? 'darfinos' : shot.src.includes('linuxtoys') ? 'inspiration' : 'projects');
 const filters = [
@@ -44,15 +44,14 @@ const workflow = [
         <p class="hero-disclaimer">{t('An Arch post-install project. Open source. In development.', 'Um projeto de pós-instalação do Arch. Código aberto. Em desenvolvimento.')}</p>
       </div>
       <figure class="hero-screen">
-        <div class="screen-caption"><span class="home-eyebrow">DARFINOS / CONTROL CENTER</span><span class="screen-status">TUI V5</span></div>
-        <a href="/screenshots/tui.png" class="screen-window" data-image-open data-image-title="DarfinOS Control Center" aria-label={t('Enlarge the current DarfinOS TUI screenshot', 'Ampliar a captura atual da TUI do DarfinOS')}>
-          <div class="window-bar" aria-hidden="true"><span class="window-dots"><i></i><i></i><i></i></span><span>DarfinOSInstallScript-TUI.py</span><span>→</span></div>
-          <img src="/screenshots/tui.png" alt={t('The current DarfinOS terminal interface with module selection, inspection and navigation', 'Interface atual do DarfinOS no terminal, com seleção de módulos, inspeção e navegação')} width={tuiShot && 'width' in tuiShot ? tuiShot.width : 1296} height={tuiShot && 'height' in tuiShot ? tuiShot.height : 838} fetchpriority="high" decoding="async" />
+        <div class="screen-caption"><span class="home-eyebrow">DARFINOS / i3 NOTEBOOK</span><span class="screen-status">1280 × 720</span></div>
+        <a href={notebookShot.src} class="screen-window" data-image-open data-image-title={notebookShot.title} aria-label={t('Enlarge i3 Notebook desktop', 'Ampliar o desktop i3 Notebook')}>
+          <img src={notebookShot.src} alt={notebookShot.alt} width="1280" height="720" fetchpriority="high" decoding="async" />
         </a>
-        <figcaption class="hero-screen-note"><span class="capture-label"><span aria-hidden="true">↳</span> {t('Current interface · development preview.', 'Interface atual · prévia em desenvolvimento.')}</span><a href={path('/controle/')}>{t('Explore', 'Conhecer')} <span aria-hidden="true">→</span></a></figcaption>
+        <figcaption class="hero-screen-note"><span class="capture-label">↳ {t('Notebook profile · X11 session', 'Perfil Notebook · sessão X11')}</span><a href={notebookShot.url}>{t('Profile guide', 'Guia do perfil')} ↗</a></figcaption>
       </figure>
     </div>
-    <div class="home-container"><div class="home-metrics"><div><strong>63<span> /</span></strong><p>{t('Installer stages', 'Etapas de instalação')}</p></div><div><strong>07<span> /</span></strong><p>{t('Curated presets', 'Presets oficiais')}</p></div><div><strong>28<span> /</span></strong><p>{t('Independent Labs', 'Projetos no Labs')}</p></div><a href={githubUrl} target="_blank" rel="noopener noreferrer" class="source-metric"><BrandMark class="metric-mark"/><span>{t('Made to be explored.', 'Feito para explorar.')}<br/><strong>{t('Open source on GitHub', 'Código aberto no GitHub')} →</strong></span></a></div></div>
+    <div class="home-container"><div class="home-metrics"><div><strong>65<span> /</span></strong><p>{t('Installer stages', 'Etapas de instalação')}</p></div><div><strong>07<span> /</span></strong><p>{t('Curated presets', 'Presets oficiais')}</p></div><div><strong>28<span> /</span></strong><p>{t('Independent Labs', 'Projetos no Labs')}</p></div><a href={githubUrl} target="_blank" rel="noopener noreferrer" class="source-metric"><BrandMark class="metric-mark"/><span>{t('Made to be explored.', 'Feito para explorar.')}<br/><strong>{t('Open source on GitHub', 'Código aberto no GitHub')} →</strong></span></a></div></div>
   </section>
 
   <section class="home-section home-container" id="recursos" aria-labelledby="control-heading">
@@ -151,4 +150,45 @@ h1{font-size:clamp(3rem,6.1vw,5.5rem);line-height:1.03;font-weight:800;letter-sp
 @media(max-width:780px){.hero-grid{grid-template-columns:1fr;gap:42px;padding-top:54px;padding-bottom:38px}.hero-copy{max-width:600px}.hero-copy>.home-eyebrow{margin-bottom:20px}h1{font-size:clamp(3.7rem,10vw,5rem)}.hero-description{max-width:520px;font-size:.95rem;margin-top:22px}.hero-actions{margin-top:25px;gap:24px}.hero-disclaimer{max-width:none}.hero-screen{max-width:650px}.screen-window img{aspect-ratio:auto}.hero-screen-note{font-size:.65rem}.home-metrics{grid-template-columns:repeat(3,1fr);gap:15px;padding-block:24px}.source-metric{grid-column:1/-1;justify-content:flex-start;border-top:1px solid var(--home-line);padding-top:18px;margin-top:3px}.source-metric>span>br{display:none}.source-metric strong{margin-left:5px}:global(.metric-mark){width:25px;height:25px}.home-section{padding-top:64px;padding-bottom:61px}.home-section-header{grid-template-columns:1fr;gap:19px;margin-bottom:28px}.section-intro{max-width:580px;font-size:.84rem}.home h2{font-size:2.5rem}.workflow-grid{gap:12px}.workflow-card{padding:17px}.workflow-card h3{font-size:.92rem}.workflow-card>p{font-size:.73rem}.workflow-card>code{padding:8px;font-size:.57rem}.workflow-top{margin-bottom:21px}.section-bottom{gap:25px}.section-bottom>.text-link{font-size:.68rem;flex-shrink:1}.preset-grid{grid-template-columns:repeat(2,1fr)}.preset-card{padding:22px}.preset-card h3{font-size:1rem}.home-gallery{gap:20px 16px}.home-gallery-card>figcaption{padding:19px}.gallery-toolbar{align-items:flex-start}.gallery-filters{gap:2px}.gallery-filter{font-size:.64rem;padding:8px 10px}.gallery-count{padding-top:9px}.gallery-description{font-size:.71rem}.labs-panel{grid-template-columns:.6fr 1fr;gap:24px;padding:28px}.labs-copy h2{font-size:1.9rem}.labs-copy>p:not(.home-eyebrow){font-size:.75rem;margin-top:13px}.start-section h2{font-size:3.2rem}}
 @media(max-width:540px){.home-container{padding-inline:20px}.hero-grid{padding-top:39px;gap:33px}.hero-copy>.home-eyebrow{font-size:.57rem;letter-spacing:.09em;margin-bottom:21px}h1{font-size:clamp(3.3rem,12.3vw,4rem)}.hero-description{font-size:.87rem;line-height:1.85;margin-top:22px}.hero-actions{gap:18px}.hero-actions .btn{font-size:.77rem}.hero-guide{font-size:.7rem}.hero-disclaimer{font-size:.62rem;margin-top:17px}.screen-caption{margin-bottom:9px}.screen-caption>.home-eyebrow{font-size:.5rem}.screen-status{font-size:.5rem}.window-bar{height:28px;font-size:.47rem;padding:0 9px}.window-dots{gap:4px}.window-dots i{width:5px;height:5px}.hero-screen-note{font-size:.55rem;gap:7px}.home-metrics{padding-block:21px;gap:12px}.home-metrics>div{padding-left:12px}.home-metrics>div>strong{font-size:1.65rem}.home-metrics p{font-size:.58rem}.source-metric{font-size:.6rem;gap:8px;flex-wrap:wrap}.source-metric strong{font-size:.61rem;margin-left:2px}.home-section{padding-top:53px;padding-bottom:51px}.home h2{font-size:2.12rem;line-height:1.15}.home-eyebrow{font-size:.58rem}.home-section-header{gap:17px;margin-bottom:25px}.home-section-header .home-eyebrow{margin-bottom:14px}.section-intro{font-size:.79rem}.workflow-grid{grid-template-columns:1fr;gap:12px}.workflow-card{padding:21px 22px;display:grid;grid-template-columns:1fr auto;column-gap:18px}.workflow-top{grid-column:1/-1;margin-bottom:15px}.workflow-card h3{font-size:1rem;grid-column:1/-1;margin-bottom:8px}.workflow-card>p{font-size:.76rem;grid-column:1/-1;margin-bottom:18px}.workflow-card>code{font-size:.64rem;padding:9px 11px;grid-column:1/-1}.workflow-symbol{width:29px;height:29px}.section-bottom{flex-direction:column;gap:15px;margin-top:20px}.section-bottom>p{font-size:.65rem}.section-bottom>.text-link{font-size:.72rem}.preset-grid{gap:12px}.preset-card{padding:17px 16px 14px}.preset-top{margin-bottom:23px}.preset-top>code{font-size:.6rem}.preset-icon{min-width:29px;height:29px;font-size:.85rem}.preset-tag{font-size:.47rem;letter-spacing:.035em;min-height:21px}.preset-card h3{font-size:.89rem;line-height:1.45}.preset-description{font-size:.69rem;line-height:1.8;margin-bottom:18px}.preset-link>code{font-size:.56rem;letter-spacing:-.03em}.preset-link{gap:4px}.gallery-toolbar{flex-direction:column;gap:10px;padding-bottom:17px;margin-bottom:20px}.gallery-filters{gap:4px}.gallery-filter{font-size:.61rem;padding:8px 9px}.gallery-count{padding-top:0;font-size:.57rem}.home-gallery{grid-template-columns:1fr;gap:20px}.home-gallery-card>figcaption{padding:21px}.home-gallery-card h3{font-size:1.08rem}.gallery-description{font-size:.75rem}.home-gallery-card .text-link{font-size:.69rem}.gallery-credit{font-size:.63rem}.labs-panel{grid-template-columns:1fr;gap:27px;padding:25px}.labs-copy h2{font-size:2rem}.labs-copy>p:not(.home-eyebrow){font-size:.77rem}.labs-copy .text-link{font-size:.72rem}.start-section{padding-top:57px;padding-bottom:54px}.start-section h2{font-size:2.45rem}.start-description{font-size:.77rem;margin-top:20px}.start-actions{gap:10px}.start-actions .btn{font-size:.72rem;padding:.85rem 1rem}.start-links{font-size:.62rem;gap:12px;flex-direction:column}.start-links>span{display:none}.dialog-toolbar{padding:10px 12px;gap:10px}.dialog-toolbar h2{font-size:.65rem}.dialog-toolbar button{font-size:.63rem;padding:4px 6px;gap:8px}}
 @media(prefers-reduced-motion:reduce){.screen-window,.gallery-image-link>img,.home-gallery-card,.preset-card{transition:none}.screen-window:hover{transform:none}}
+
+.home-hero {
+  background: radial-gradient(ellipse at 80% 35%, #ffd22f12, transparent 56%),
+    repeating-linear-gradient(132deg, transparent 0 8px, #ffd22f07 8px 9px), #101216;
+  border-bottom: 1px solid #51482b;
+}
+.hero-copy h1 > span, .home-section-header h2 > span {
+  font-family: var(--hand);
+  font-weight: 400;
+  letter-spacing: -.04em;
+}
+.hero-copy h1 > span {
+  display: inline-block;
+  transform: rotate(-2deg);
+  border-bottom: 3px solid var(--electric);
+  border-radius: 0 0 55% 7%;
+}
+.hero-screen {
+  padding: clamp(12px, 2vw, 22px);
+  background: #171a1e;
+  border: 1px solid #8a7637;
+  border-radius: 4px 12px 5px 9px;
+  box-shadow: 5px 6px 0 #584b20;
+}
+.hero-screen::before {
+  inset: -10px auto auto 42%;
+  width: 64px;
+  height: 18px;
+  border-radius: 1px;
+  background: repeating-linear-gradient(120deg, #ffd22f 0 8px, #d8ae21 8px 10px);
+  transform: rotate(-5deg);
+  z-index: 1;
+}
+.screen-window { border-radius: 2px; box-shadow: none; }
+.screen-window img { aspect-ratio: 16/9; }
+.hero-screen-note .capture-label { font: 1rem/1.25 var(--hand); color: #dfcf99; }
+.workflow-card, .preset-card, .home-gallery-card {
+  border-radius: 4px 10px 4px 7px;
+  box-shadow: 3px 3px 0 #302c21;
+}
+.home-gallery-card figcaption { border-top: 2px solid #836d2a; }
 </style>
