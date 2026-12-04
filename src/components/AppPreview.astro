@@ -4,7 +4,7 @@ const { lang = 'en', compact = false } = Astro.props;
 const pt = lang === 'pt-BR';
 const t = (en:string, br:string) => pt ? br : en;
 const repo = 'https://github.com/AlanDarfin/DarfinOS';
-const command = 'git clone --branch feat/go-tui-plasma ' + repo + '.git\ncd DarfinOS\ngit checkout 8432862aade3c5d8872553efb2eeb5355cbd1c0c\n# ' + t('Review the checkout first', 'Revise o código antes') + '\nbash scripts/install-go-app.sh\ndarfinos';
+const command = 'git clone ' + repo + '.git\ncd DarfinOS\n# ' + t('Review the checkout first', 'Revise o código antes') + '\npython3 darfinos_update.py bootstrap --preview\ndarfinos';
 const entries = [
   ['01',t('Recommended settings','Configurações recomendadas')],
   ['02',t('Applications and tools','Aplicativos e ferramentas')],
@@ -20,10 +20,10 @@ const entries = [
       <p class="section-kicker mb-3">// DARFINOS APP · DEVELOPMENT PREVIEW</p>
       <h2>{t('A terminal app. Not just a script.','Um app de terminal. Não só um script.')}</h2>
       <p class="text-gray-400 text-sm leading-relaxed">{t('Go + Bubble Tea, with the existing Python and Bash backend. A persistent command, searchable catalogs, adaptive recommendations, five UI themes and a compact mode for Termux. No Qt or graphical server required.','Go + Bubble Tea, com o backend Python e Bash existente. Comando permanente, catálogos pesquisáveis, recomendações adaptativas, cinco temas e modo compacto para Termux. Sem Qt ou servidor gráfico.')}</p>
-      <p class="app-note">{t('Preview only: signed release assets and the official trust key are not available yet. Automatic updates remain disabled until trusted releases exist.','Prévia: os arquivos de release assinados e a chave oficial ainda não estão disponíveis. A atualização automática permanece desativada até haver releases confiáveis.')}</p>
+      <p class="app-note">{t('Development preview: the installer requires GitHub/Sigstore attestations from the main branch. It refuses packages without valid provenance. The separate stable channel is not provisioned.','Prévia de desenvolvimento: o instalador exige atestados GitHub/Sigstore da branch main. Recusa pacotes sem procedência válida. O canal estável separado ainda não está provisionado.')}</p>
       <div class="flex flex-wrap gap-3 mt-5">
         <a class="btn btn-primary" href={repo+'/pull/30'}>{t('Development PR','PR de desenvolvimento')} ↗</a>
-        <a class="btn btn-outline" href={repo+'/actions/runs/47356055615'}>{t('Unsigned CI builds','Binários CI não assinados')} ↗</a>
+        <a class="btn btn-outline" href={repo+'/releases'}>{t('Release candidates','Candidatos de release')} ↗</a>
       </div>
     </div>
     <figure class="app-terminal" aria-label={t('Illustrative terminal layout','Layout ilustrativo do terminal')}>
@@ -37,10 +37,10 @@ const entries = [
     </figure>
   </div>
   {!compact && <div class="app-install">
-    <h3>{t('Try a reviewed source preview','Teste uma prévia revisada do código')}</h3>
-    <p class="text-gray-400 text-sm">{t('Requires Git, Go 1.24+, Python 3, Bash and tar. This pinned source build is not the compiler-free signed installer. Run as a regular user.','Requer Git, Go 1.24+, Python 3, Bash e tar. Esta compilação de código fixado não é o instalador assinado sem compilador. Execute como usuário comum.')}</p>
+    <h3>{t('Install an authenticated preview','Instale a prévia autenticada')}</h3>
+    <p class="text-gray-400 text-sm">{t('Requires Git, Python 3, GitHub CLI (gh), Bash and network access. Authenticate gh if needed. No Go compiler is required. Installation succeeds only after an attested candidate is published. Run as a regular user.','Requer Git, Python 3, GitHub CLI (gh), Bash e rede. Autentique gh se necessário. Não exige compilador Go. A instalação só funciona após a publicação de um candidato atestado. Execute como usuário comum.')}</p>
     <pre><code>{command}</code></pre>
-    <a class="text-electric underline text-sm" href={repo+'/blob/feat/go-tui-plasma/docs/go-app.md'}>{t('Full app documentation','Documentação completa do app')} ↗</a>
+    <a class="text-electric underline text-sm" href={repo+'/blob/main/docs/go-app.md'}>{t('Full app documentation','Documentação completa do app')} ↗</a>
   </div>}
 </section>
 <style>
