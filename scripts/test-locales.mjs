@@ -86,3 +86,53 @@ for (const prefix of ['', 'pt-br/']) {
   }
 }
 if (errors) process.exitCode = 1;
+
+import assert from 'node:assert/strict';
+import { runInNewContext } from 'node:vm';
+
+const source = readFileSync('src/components/Downloads.astro', 'utf8');
+const releaseScript = source.match(/<script define:vars=[^>]+>([\s\S]*?)<\/script>/)?.[1];
+assert.ok(releaseScript, 'prerelease browser script exists');
+const candidate = (tag, assets, flags = {}) => ({ tag_name: tag, draft: false, prerelease: true,
+  assets: assets.map(name => ({ name, browser_download_url: 'https://github.com/AlanDarfin/DarfinOS/releases/download/' + tag + '/' + name })), ...flags });
+const runDownloads = async (feed, { fail = false, pending = false } = {}) => {
+  const nodes = Object.fromEntries(['release-status', 'release-result', 'release-title', 'candidate-asset', 'candidate-sha']
+    .map(id => [id, { hidden: id === 'release-result', textContent: '', href: '' }]));
+  let timer;
+  let cleared = false;
+  const done = runInNewContext(releaseScript, {
+    document: { getElementById: id => nodes[id] },
+    URL, AbortController, empty: 'empty', unavailable: 'unavailable', latest: 'latest', waiting: 'waiting',
+    setTimeout: (fn, seconds) => { assert.equal(seconds, 8000); timer = fn; return 1; },
+    clearTimeout: () => { cleared = true; },
+    fetch: (_, { signal }) => pending ? new Promise((resolve, reject) => {
+      signal.addEventListener('abort', () => reject(signal.reason), { once: true });
+    }) : Promise.resolve({ ok: !fail, json: async () => feed }),
+  });
+  if (pending) {
+    assert.equal(nodes['release-status'].textContent, 'waiting');
+    timer();
+  }
+  await done;
+  assert.ok(cleared, 'the request timeout is cleaned up');
+  return nodes;
+};
+const older = candidate('v-old', ['darfinos-old.tar.gz', 'darfinos-old.tar.gz.sha256']);
+const latestRelease = candidate('v-new', [
+  'darfinos-other.tar.gz.sha256', 'darfinos-other-archive.tar.gz',
+  'darfinos-main.tar.gz', 'darfinos-main.tar.gz.sha256',
+]);
+const good = await runDownloads([latestRelease, older]);
+assert.ok(good['candidate-asset'].href.endsWith('/darfinos-main.tar.gz'));
+assert.equal(good['candidate-sha'].href, good['candidate-asset'].href + '.sha256');
+assert.equal(good['release-result'].hidden, false);
+const noPair = candidate('v-no-pair', ['darfinos-new.tar.gz', 'darfinos-different.tar.gz.sha256']);
+const wrongTag = candidate('v-wrong-tag', ['darfinos-new.tar.gz', 'darfinos-new.tar.gz.sha256']);
+wrongTag.assets[1].browser_download_url = wrongTag.assets[1].browser_download_url.replace('/v-wrong-tag/', '/v-old/');
+const fallback = await runDownloads([null, candidate('v-draft', ['darfinos-draft.tar.gz','darfinos-draft.tar.gz.sha256'], { draft: true }), noPair, wrongTag, older]);
+assert.equal(fallback['release-title'].textContent, 'latest: v-old');
+assert.equal((await runDownloads([noPair]))['release-status'].textContent, 'empty');
+assert.equal((await runDownloads({ malformed: true }))['release-status'].textContent, 'unavailable');
+assert.equal((await runDownloads(null, { fail: true }))['release-status'].textContent, 'unavailable');
+assert.equal((await runDownloads(null, { pending: true }))['release-status'].textContent, 'unavailable');
+console.log('OK: matching prerelease checksums, fallback, API errors and timeout');
