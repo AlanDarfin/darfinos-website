@@ -5,7 +5,7 @@ const { lang = 'en', compact = false } = Astro.props;
 const pt = lang === 'pt-BR';
 const t = (en: string, br: string) => pt ? br : en;
 const commands = [
-  { label: t('Open TUI', 'Abrir TUI'), command: bootstrapCommand },
+  { label: t('Open classic Python TUI', 'Abrir TUI Python clássica'), command: bootstrapCommand },
   { label: t('Check distribution', 'Verificar distribuição'), command: bootstrapCommand + ' -s -- --bash --distribution' },
   { label: 'CachyOS', command: bootstrapCommand + ' -s -- --preset cachyos' },
   { label: 'Omarchy', command: bootstrapCommand + ' -s -- --preset omarchy' },

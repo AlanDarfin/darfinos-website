@@ -1,0 +1,48 @@
+---
+interface Props { lang?: 'en' | 'pt-BR'; compact?: boolean }
+const { lang = 'en', compact = false } = Astro.props;
+const pt = lang === 'pt-BR';
+const t = (en:string, br:string) => pt ? br : en;
+const repo = 'https://github.com/AlanDarfin/DarfinOS';
+const command = 'git clone --branch feat/go-tui-plasma ' + repo + '.git\ncd DarfinOS\ngit checkout 8432862aade3c5d8872553efb2eeb5355cbd1c0c\n# ' + t('Review the checkout first', 'Revise o código antes') + '\nbash scripts/install-go-app.sh\ndarfinos';
+const entries = [
+  ['01',t('Recommended settings','Configurações recomendadas')],
+  ['02',t('Applications and tools','Aplicativos e ferramentas')],
+  ['03',t('Performance profiles','Perfis de desempenho')],
+  ['04',t('Desktop environments','Ambientes desktop')],
+  ['05',t('Themes and appearance','Temas e aparência')],
+  ['06',t('Termux and maintenance','Termux e manutenção')],
+];
+---
+<section class="app-preview card" aria-label={t('DarfinOS App preview','Prévia DarfinOS App')}>
+  <div class="app-grid">
+    <div>
+      <p class="section-kicker mb-3">// DARFINOS APP · DEVELOPMENT PREVIEW</p>
+      <h2>{t('A terminal app. Not just a script.','Um app de terminal. Não só um script.')}</h2>
+      <p class="text-gray-400 text-sm leading-relaxed">{t('Go + Bubble Tea, with the existing Python and Bash backend. A persistent command, searchable catalogs, adaptive recommendations, five UI themes and a compact mode for Termux. No Qt or graphical server required.','Go + Bubble Tea, com o backend Python e Bash existente. Comando permanente, catálogos pesquisáveis, recomendações adaptativas, cinco temas e modo compacto para Termux. Sem Qt ou servidor gráfico.')}</p>
+      <p class="app-note">{t('Preview only: signed release assets and the official trust key are not available yet. Automatic updates remain disabled until trusted releases exist.','Prévia: os arquivos de release assinados e a chave oficial ainda não estão disponíveis. A atualização automática permanece desativada até haver releases confiáveis.')}</p>
+      <div class="flex flex-wrap gap-3 mt-5">
+        <a class="btn btn-primary" href={repo+'/pull/30'}>{t('Development PR','PR de desenvolvimento')} ↗</a>
+        <a class="btn btn-outline" href={repo+'/actions/runs/47356055615'}>{t('Unsigned CI builds','Binários CI não assinados')} ↗</a>
+      </div>
+    </div>
+    <figure class="app-terminal" aria-label={t('Illustrative terminal layout','Layout ilustrativo do terminal')}>
+      <figcaption><span>ϟ DARFINOS</span><small>GO / TUI</small></figcaption>
+      <div class="app-terminal-body">
+        <p>{t('Control center','Central de controle')}</p>
+        {entries.map(([n,label],i)=><div class:list={['app-row',{'active':i===1}]}><span>{i===1?'›':n}</span>{label}</div>)}
+        <footer>↑↓ · Enter · T · C · Q</footer>
+      </div>
+      <small class="app-example">{t('Illustration, not a screenshot','Ilustração, não uma captura de tela')}</small>
+    </figure>
+  </div>
+  {!compact && <div class="app-install">
+    <h3>{t('Try a reviewed source preview','Teste uma prévia revisada do código')}</h3>
+    <p class="text-gray-400 text-sm">{t('Requires Git, Go 1.24+, Python 3, Bash and tar. This pinned source build is not the compiler-free signed installer. Run as a regular user.','Requer Git, Go 1.24+, Python 3, Bash e tar. Esta compilação de código fixado não é o instalador assinado sem compilador. Execute como usuário comum.')}</p>
+    <pre><code>{command}</code></pre>
+    <a class="text-electric underline text-sm" href={repo+'/blob/feat/go-tui-plasma/docs/go-app.md'}>{t('Full app documentation','Documentação completa do app')} ↗</a>
+  </div>}
+</section>
+<style>
+.app-preview{margin-block:1.5rem}.app-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);gap:1.5rem;align-items:center}.app-preview h2{font-size:clamp(1.6rem,3vw,2.5rem);font-weight:800;line-height:1.15;margin:.5rem 0 1rem}.app-note{font-size:.8rem;color:#e5cc8e;border-left:2px solid #ffcb2e;padding-left:.75rem;margin-top:1rem}.app-terminal{margin:0;min-width:0;background:#1d2021;color:#ebdbb2;border:1px solid #504945;border-radius:.6rem;font: .8rem/1.6 monospace;overflow:hidden}.app-terminal figcaption{display:flex;justify-content:space-between;align-items:center;padding:.8rem 1rem;background:#282828;color:#fabd2f}.app-terminal-body{padding:1rem}.app-terminal-body p{color:#a89984;margin:0 0 .8rem}.app-row{display:flex;gap:.8rem;padding:.4rem .5rem;overflow-wrap:anywhere}.app-row span{color:#a89984;min-width:1.4rem}.app-row.active{background:#3c3836;color:#fabd2f}.app-terminal footer{margin-top:.75rem;color:#a89984;border-top:1px solid #504945;padding-top:.5rem}.app-example{display:block;padding:0 1rem .75rem;color:#a89984}.app-install{margin-top:1.5rem;border-top:1px solid #ffffff20;padding-top:1.25rem}.app-install h3{font-weight:700;font-size:1.2rem;margin-bottom:.5rem}.app-install pre{margin:1rem 0;overflow:auto;padding:1rem;background:#101216;border-radius:.5rem;font-size:.75rem}@media(max-width:760px){.app-grid{grid-template-columns:1fr}}
+</style>
