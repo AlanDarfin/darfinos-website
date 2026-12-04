@@ -1,4 +1,5 @@
 ---
+import AppPreview from './AppPreview.astro';
 import CurlQuickStart from './CurlQuickStart.astro';
 import BrandMark from './BrandMark.astro';
 import LabImage from './LabImage.astro';
@@ -55,6 +56,7 @@ const workflow = [
     <div class="home-container"><div class="home-metrics"><div><strong>65<span> /</span></strong><p>{t('Installer stages', 'Etapas de instalação')}</p></div><div><strong>07<span> /</span></strong><p>{t('Curated presets', 'Presets oficiais')}</p></div><div><strong>28<span> /</span></strong><p>{t('Independent Labs', 'Projetos no Labs')}</p></div><a href={githubUrl} target="_blank" rel="noopener noreferrer" class="source-metric"><BrandMark class="metric-mark"/><span>{t('Made to be explored.', 'Feito para explorar.')}<br/><strong>{t('Open source on GitHub', 'Código aberto no GitHub')} →</strong></span></a></div></div>
   </section>
 
+  <div class="home-container"><AppPreview lang={locale} compact /></div>
   <section class="home-section home-container" id="recursos" aria-labelledby="control-heading">
     <div class="home-section-header"><div><p class="home-eyebrow">01 / CONTROL CENTER</p><h2 id="control-heading">{t('A little more clarity.', 'Mais clareza.')}<br/><span>{t('A lot more control.', 'Muito mais controle.')}</span></h2></div><p class="section-intro">{t('One terminal interface for installation and what comes after: module checks, package audits, portable profiles and configuration backups.', 'Uma interface no terminal para a instalação e o que vem depois: verificação de módulos, auditoria de pacotes, perfis portáteis e backup de configurações.')}</p></div>
     <div class="workflow-grid">{workflow.map(step => <article class="workflow-card"><div class="workflow-top"><span>{step.n}</span><span class="workflow-symbol" aria-hidden="true">{step.symbol}</span></div><h3>{step.title}</h3><p>{step.description}</p><code>{step.key}</code></article>)}</div>
