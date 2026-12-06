@@ -19,7 +19,7 @@ const entries = [
     <div>
       <p class="section-kicker mb-3">// DARFINOS APP · DEVELOPMENT PREVIEW</p>
       <h2>{t('A terminal app. Not just a script.','Um app de terminal. Não só um script.')}</h2>
-      <p class="text-gray-400 text-sm leading-relaxed">{t('Go + Bubble Tea, with the existing Python and Bash backend. A persistent command, searchable catalogs, adaptive recommendations, five UI themes and a compact mode for Termux. No Qt or graphical server required.','Go + Bubble Tea, com o backend Python e Bash existente. Comando permanente, catálogos pesquisáveis, recomendações adaptativas, cinco temas e modo compacto para Termux. Sem Qt ou servidor gráfico.')}</p>
+      <p class="text-gray-400 text-sm leading-relaxed">{t('Go + Bubble Tea, with the existing Python and Bash backend. A persistent command, searchable catalogs, adaptive recommendations, five UI themes and a compact mode for Termux. Recent work adds the Darsh shell profile, portable presets, reversible i3 Notebook and Starship Gruvbox profiles, and contextual diagnostics. Package operations remain previews, not host mutations. No Qt or graphical server required.','Go + Bubble Tea, com o backend Python e Bash existente. Comando permanente, catálogos pesquisáveis, recomendações adaptativas, cinco temas e modo compacto para Termux. As novidades incluem o perfil de shell Darsh, presets portáveis, aplicação e reversão dos perfis i3 Notebook e Starship Gruvbox e diagnósticos contextuais. Operações de pacotes continuam sendo apenas prévias, sem modificar o host. Sem Qt ou servidor gráfico.')}</p>
       <p class="app-note">{t('Development preview: the installer requires GitHub/Sigstore attestations from the main branch. It refuses packages without valid provenance. The separate stable channel is not provisioned.','Prévia de desenvolvimento: o instalador exige atestados GitHub/Sigstore da branch main. Recusa pacotes sem procedência válida. O canal estável separado ainda não está provisionado.')}</p>
       <div class="flex flex-wrap gap-3 mt-5">
         <a class="btn btn-primary" href={repo+'/pull/30'}>{t('Development PR','PR de desenvolvimento')} ↗</a>
@@ -38,7 +38,7 @@ const entries = [
   </div>
   {!compact && <div class="app-install">
     <h3>{t('Install an authenticated preview','Instale a prévia autenticada')}</h3>
-    <p class="text-gray-400 text-sm">{t('Requires Git, Python 3, GitHub CLI (gh), Bash and network access. Authenticate gh if needed. No Go compiler is required. Installation succeeds only after an attested candidate is published. Run as a regular user.','Requer Git, Python 3, GitHub CLI (gh), Bash e rede. Autentique gh se necessário. Não exige compilador Go. A instalação só funciona após a publicação de um candidato atestado. Execute como usuário comum.')}</p>
+    <p class="text-gray-400 text-sm">{t('Requires Git, Python 3, GitHub CLI (gh), Bash and network access. Run gh auth login if GitHub CLI is not authenticated. No Go compiler is required. The preview bootstrap accepts only candidates attested by the official main-branch workflow. Run as a regular user.','Requer Git, Python 3, GitHub CLI (gh), Bash e rede. Execute gh auth login se o GitHub CLI não estiver autenticado. Não exige compilador Go. O bootstrap da prévia aceita apenas candidatos atestados pelo workflow oficial da branch main. Execute como usuário comum.')}</p>
     <pre><code>{command}</code></pre>
     <a class="text-electric underline text-sm" href={repo+'/blob/main/docs/go-app.md'}>{t('Full app documentation','Documentação completa do app')} ↗</a>
   </div>}
