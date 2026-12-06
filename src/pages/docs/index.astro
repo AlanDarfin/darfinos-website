@@ -7,9 +7,9 @@ const commands = [
  {title:'Clone the project',id:'clone',command:'git clone https://github.com/AlanDarfin/DarfinOS.git\ncd DarfinOS',info:'Start from the public source and review what you plan to run.'},
  {title:'Doctor & preflight',id:'doctor',command:'python3 DarfinOSInstallScript-TUI.py --doctor\nbash DarfinOSInstallScript.sh --preflight',info:'Validate the installer structure and basic system requirements. No sudo, installation or updates.'},
  {title:'Check installed modules',id:'modules',command:'python3 DarfinOSInstallScript-TUI.py --check-modules\nbash DarfinOSInstallScript.sh --check-modules',info:'Shows complete, partial, missing and unknown modules. Only verified complete steps are skipped automatically.'},
- {title:'Choose a preset without executing it',id:'presets',command:'python3 DarfinOSInstallScript-TUI.py --list-presets\npython3 DarfinOSInstallScript-TUI.py --plan --preset minimal\npython3 DarfinOSInstallScript-TUI.py --plan --preset retro',info:'Six presets are available: minimal, desktop, i3, retro, workstation, gaming and full. Full includes high-risk changes, but excludes optional Labs modules.'},
+ {title:'Choose a preset without executing it',id:'presets',command:'python3 DarfinOSInstallScript-TUI.py --list-presets\npython3 DarfinOSInstallScript-TUI.py --plan --preset minimal\npython3 DarfinOSInstallScript-TUI.py --plan --preset retro',info:'Seven presets are available: minimal, desktop, i3, retro, workstation, gaming and full. Full includes high-risk changes, but excludes optional Labs modules.'},
  {title:'Audit packages and compare presets',id:'audit',command:'python3 DarfinOSInstallScript-TUI.py --audit --preset gaming\npython3 DarfinOSInstallScript-TUI.py --compare-presets minimal gaming',info:'Read-only previews. Package inventory is partial and is not proof that a module is configured.'},
- {title:'Explore DarfinOS Labs',id:'labs',command:'bash DarfinOSInstallScript.sh --labs\npython3 DarfinOSInstallScript-TUI.py --lab-info chicago95',info:'Discover 28 independent projects, original upstream links and safety categories.'},
+ {title:'Explore DarfinOS Labs',id:'labs',command:'bash DarfinOSInstallScript.sh --labs\npython3 DarfinOSInstallScript-TUI.py --lab-info chicago95',info:'Discover 29 Labs entries, original upstream links and safety categories.'},
  {title:'Back up selected configuration',id:'backup',command:'python3 darfinos_control.py backup ~/darfinos-config.zip\npython3 darfinos_control.py restore ~/darfinos-config.zip',info:'Selected HOME files only. The restore command without --apply is a preview, not a system snapshot.'},
 ];
 ---
@@ -39,6 +39,28 @@ const commands = [
       <p class="section-kicker">01 / REQUIREMENTS</p>
       <h2>Start with Arch, CachyOS, Omarchy or native Termux.</h2>
       <AppPreview lang="en" />
+      <section id="darfinos-app" class="card doc-card mt-6">
+        <p class="section-kicker">DARFINOS APP / DEVELOPMENT PREVIEW</p>
+        <h2>Go + Bubble Tea, without Qt.</h2>
+        <p>The native terminal app now brings together the installer, searchable catalogs, adaptive recommendations, five UI themes, Darsh, portable profiles and contextual diagnostics. The original Python/Bash installer remains available while feature parity is completed.</p>
+        <h3 class="font-bold text-lg mt-6">Install the authenticated preview</h3>
+        <p>From a reviewed checkout of the official <code>main</code> branch, use GitHub CLI authentication and let the bootstrap verify the GitHub/Sigstore attestation. No Go compiler is needed for this route.</p>
+        <div class="code-panel"><pre><code>git clone https://github.com/AlanDarfin/DarfinOS.git
+cd DarfinOS
+# Review the source first; authenticate gh if needed:
+gh auth login
+python3 darfinos_update.py bootstrap --preview
+darfinos</code></pre></div>
+        <p>Requires Git, Python 3, GitHub CLI, Bash and network access. The preview refuses candidates without valid provenance. The separate stable Ed25519 channel is not provisioned. Do not use <code>sudo</code>.</p>
+        <h3 class="font-bold text-lg mt-6">Current boundaries</h3>
+        <ul class="list-disc pl-6 text-gray-300 space-y-2 mt-3">
+          <li><code>darfinos darsh</code> opens the separate Darsh Bash profile without replacing the login shell.</li>
+          <li><code>darfinos native portable-list</code> lists portable profiles; supported profiles include reviewed apply/undo flows.</li>
+          <li><code>darfinos packages plan install|upgrade|remove</code> creates local previews only. It does not run pacman transactions, install packages or use sudo.</li>
+          <li>Some installation flows still delegate to the classic TUI/PTY for sudo and interactive prompts.</li>
+        </ul>
+        <p><a href={githubUrl + '/blob/main/docs/go-app.md'} target="_blank" rel="noopener noreferrer">Full app documentation and current limitations ↗</a></p>
+      </section>
       <CurlQuickStart lang="en" />
       <p>DarfinOS is not a Linux distribution, bootable installer or ISO. It is a modular post-install customization project for Arch Linux and compatible pacman-based systems.</p>
       <ul class="list-disc pl-6 text-gray-300 space-y-2 mt-4">
