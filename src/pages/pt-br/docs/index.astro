@@ -25,6 +25,12 @@ const openTui = 'python3 DarfinOSInstallScript-TUI.py --local';
         <p class="section-kicker">DARFINOS APP / PRÉVIA DE DESENVOLVIMENTO</p>
         <h2>Go + Bubble Tea, sem Qt.</h2>
         <p>O app nativo para terminal reúne o instalador, catálogos pesquisáveis, recomendações adaptativas, cinco temas de interface, Darsh, perfis portáveis e diagnósticos contextuais. O instalador original em Python/Bash continua disponível enquanto a paridade funcional é concluída.</p>
+        <h3 class="font-bold text-lg mt-6">Instalar a Suite publicada 0.1.0</h3>
+        <p>O instalador publicado confere o tamanho esperado e o SHA-256 do pacote, instala no diretório de dados do usuário e não usa sudo. Há suporte a Linux e Termux nativo em amd64/arm64. Não exige compilador Go.</p>
+        <div class="code-panel"><pre><code>curl -fsSL https://raw.githubusercontent.com/AlanDarfin/DarfinOS/main/install-suite.sh | bash
+darfinos</code></pre></div>
+        <p>Para restaurar o launcher anterior (ou remover somente o launcher gerenciado, caso não existisse um anterior), execute:</p>
+        <div class="code-panel"><pre><code>curl -fsSL https://raw.githubusercontent.com/AlanDarfin/DarfinOS/main/install-suite.sh | bash -s -- --rollback</code></pre></div>
         <h3 class="font-bold text-lg mt-6">Instalar a prévia autenticada</h3>
         <p>Partindo de um checkout revisado da branch oficial <code>main</code>, use a autenticação do GitHub CLI e permita que o bootstrap valide o atestado GitHub/Sigstore. Esse caminho não exige compilador Go.</p>
         <div class="code-panel"><pre><code>git clone https://github.com/AlanDarfin/DarfinOS.git
