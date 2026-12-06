@@ -4,7 +4,8 @@ const { lang = 'en', compact = false } = Astro.props;
 const pt = lang === 'pt-BR';
 const t = (en:string, br:string) => pt ? br : en;
 const repo = 'https://github.com/AlanDarfin/DarfinOS';
-const command = 'git clone ' + repo + '.git\ncd DarfinOS\n# ' + t('Review the checkout first', 'Revise o código antes') + '\n# Run gh auth login if needed\npython3 darfinos_update.py bootstrap --preview\ndarfinos';\nconst releaseCommand = 'curl -fsSL https://raw.githubusercontent.com/AlanDarfin/DarfinOS/main/install-suite.sh | bash\ndarfinos';
+const command = 'git clone ' + repo + '.git\ncd DarfinOS\n# ' + t('Review the checkout first', 'Revise o código antes') + '\n# Run gh auth login if needed\npython3 darfinos_update.py bootstrap --preview\ndarfinos';
+const releaseCommand = 'curl -fsSL https://raw.githubusercontent.com/AlanDarfin/DarfinOS/main/install-suite.sh | bash\ndarfinos';
 const entries = [
   ['01',t('Recommended settings','Configurações recomendadas')],
   ['02',t('Applications and tools','Aplicativos e ferramentas')],
