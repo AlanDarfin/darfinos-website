@@ -43,6 +43,12 @@ const commands = [
         <p class="section-kicker">DARFINOS APP / DEVELOPMENT PREVIEW</p>
         <h2>Go + Bubble Tea, without Qt.</h2>
         <p>The native terminal app now brings together the installer, searchable catalogs, adaptive recommendations, five UI themes, Darsh, portable profiles and contextual diagnostics. The original Python/Bash installer remains available while feature parity is completed.</p>
+        <h3 class="font-bold text-lg mt-6">Install the published Suite 0.1.0</h3>
+        <p>The published installer verifies the expected archive size and SHA-256, installs into your user data directory and does not use sudo. It supports Linux and native Termux on amd64/arm64. No Go compiler is required.</p>
+        <div class="code-panel"><pre><code>curl -fsSL https://raw.githubusercontent.com/AlanDarfin/DarfinOS/main/install-suite.sh | bash
+darfinos</code></pre></div>
+        <p>To restore the previous launcher (or remove only the managed launcher if none existed), run:</p>
+        <div class="code-panel"><pre><code>curl -fsSL https://raw.githubusercontent.com/AlanDarfin/DarfinOS/main/install-suite.sh | bash -s -- --rollback</code></pre></div>
         <h3 class="font-bold text-lg mt-6">Install the authenticated preview</h3>
         <p>From a reviewed checkout of the official <code>main</code> branch, use GitHub CLI authentication and let the bootstrap verify the GitHub/Sigstore attestation. No Go compiler is needed for this route.</p>
         <div class="code-panel"><pre><code>git clone https://github.com/AlanDarfin/DarfinOS.git
