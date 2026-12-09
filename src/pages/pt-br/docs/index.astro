@@ -24,9 +24,9 @@ const openTui = 'python3 DarfinOSInstallScript-TUI.py --local';
       <section class="card doc-card" id="darfinos-app">
         <p class="section-kicker">DARFINOS APP / PRÉVIA DE DESENVOLVIMENTO</p>
         <h2>Go + Bubble Tea, sem Qt.</h2>
-        <p>O app nativo para terminal reúne o instalador, catálogos pesquisáveis, recomendações adaptativas, cinco temas de interface, Darsh, perfis portáveis e diagnósticos contextuais. O instalador original em Python/Bash continua disponível enquanto a paridade funcional é concluída.</p>
+        <p>O app Go + Bubble Tea reúne o instalador, catálogos pesquisáveis, recomendações adaptativas, cinco temas, Darsh, perfis portáveis, diagnósticos contextuais e uma CLI nativa em expansão. Algumas ações de instalação e recuperação ainda usam o backend Python/Bash existente.</p>
         <h3 class="font-bold text-lg mt-6">Instalar a Suite publicada 0.1.0</h3>
-        <p>O instalador publicado confere o tamanho esperado e o SHA-256 do pacote, instala no diretório de dados do usuário e não usa sudo. Há suporte a Linux e Termux nativo em amd64/arm64. Não exige compilador Go.</p>
+        <p>O instalador 0.1.0 publicado confere tamanho e SHA-256, instala no diretório de dados do usuário e não usa sudo. Os builds Linux/Termux multiplataforma continuam beta na linha 1.0; o alvo oficial 1.0 é Arch Linux upstream x86_64. Não exige compilador Go.</p>
         <div class="code-panel"><pre><code>curl -fsSL https://raw.githubusercontent.com/AlanDarfin/DarfinOS/main/install-suite.sh | bash
 darfinos</code></pre></div>
         <p>Para restaurar o launcher anterior (ou remover somente o launcher gerenciado, caso não existisse um anterior), execute:</p>
@@ -40,17 +40,26 @@ gh auth login
 python3 darfinos_update.py bootstrap --preview
 darfinos</code></pre></div>
         <p>Requer Git, Python 3, GitHub CLI, Bash e conexão com a internet. A prévia recusa candidatos sem procedência válida. O canal estável separado, baseado em Ed25519, ainda não foi provisionado. Não use <code>sudo</code>.</p>
+        <h3 class="font-bold text-lg mt-6">Comandos da CLI Go</h3>
+        <p>Execute <code>darfinos</code> para abrir o dashboard Bubble Tea ou use os comandos diretamente:</p>
+        <div class="code-panel"><pre><code>darfinos install
+darfinos maintenance
+darfinos update check
+darfinos update
+darfinos upgrade
+DARFINOS_ALLOW_SUDO=1 darfinos upgrade --apply</code></pre></div>
+        <p><code>update</code> altera somente o app DarfinOS pelo atualizador autenticado. <code>upgrade</code> trata dos pacotes do Arch e gera uma prévia somente leitura por padrão. <code>upgrade --apply</code> é uma transação privilegiada experimental, exige opt-in explícito e confirmação digitada; não faz parte da atualização rotineira do app.</p>
         <h3 class="font-bold text-lg mt-6">Limites atuais</h3>
         <ul class="list-disc pl-6 text-gray-300 space-y-2 mt-3">
           <li><code>darfinos darsh</code> abre o perfil Bash Darsh separado, sem substituir o shell de login.</li>
           <li><code>darfinos native portable-list</code> lista os perfis portáveis; os perfis compatíveis têm fluxos revisados de aplicação e reversão.</li>
-          <li><code>darfinos packages plan install|upgrade|remove</code> gera apenas prévias locais. Não executa transações do pacman, não instala pacotes e não usa sudo.</li>
+          <li><code>darfinos upgrade</code> mostra a prévia das alterações nos pacotes. A execução continua protegida pelo opt-in experimental de sudo e pela confirmação digitada.</li>
           <li>Alguns fluxos de instalação ainda delegam à TUI/PTY clássica para preservar prompts interativos e de sudo.</li>
         </ul>
         <p><a href="https://github.com/AlanDarfin/DarfinOS/blob/main/docs/go-app.md" target="_blank" rel="noopener noreferrer">Documentação completa do app e limitações atuais ↗</a></p>
       </section>
       <CurlQuickStart lang="pt-BR" />
-      <section id="requisitos" class="card doc-card"><p class="section-kicker">01 / PREPARAR</p><h2>Pré-requisitos</h2><p>Arch Linux ou derivado compatível com <code>pacman</code>, conexão com a internet, Git, Python 3 com <code>curses</code> e acesso a <code>sudo</code> por um usuário comum.</p><p>Faça backup dos dados importantes. Mudanças no SonicDE ou XLibre devem ser avaliadas com um meio de recuperação preparado.</p></section>
+      <section id="requisitos" class="card doc-card"><p class="section-kicker">01 / PREPARAR</p><h2>Pré-requisitos</h2><p>Arch Linux upstream x86_64 com systemd e pacman para o alvo oficial 1.0. CachyOS, Omarchy, Artix, outras distribuições e Termux permanecem integrações beta separadas. Também são necessários conexão com a internet, Git, Python 3 com <code>curses</code> e acesso a <code>sudo</code> por um usuário comum.</p><p>Faça backup dos dados importantes. Mudanças no SonicDE ou XLibre devem ser avaliadas com um meio de recuperação preparado.</p></section>
       <section id="obter" class="card doc-card"><p class="section-kicker">02 / OBTER</p><h2>Clone o repositório</h2><p>Baixe e inspecione os scripts antes de executá-los. Evite executar scripts remotos diretamente sem revisar o conteúdo.</p><div class="code-panel"><pre><code>{clone}</code></pre><button type="button" data-copy={clone}>Copiar</button></div><p>Alternativas: <a href={sourceZipUrl}>código em desenvolvimento na main (ZIP) ↗</a> ou <a href="/pt-br/downloads/">página de releases (ainda sem versão estável) ↗</a>.</p></section>
       <p class="text-gray-400 text-sm">O lançamento estável está em preparação. Não confunda o ZIP da branch main com um pacote validado em VM.</p><section id="diagnostico" class="card doc-card"><p class="section-kicker">03 / VERIFICAR</p><h2>Doctor e plano de execução</h2><p>O <code>--doctor</code> confere sintaxe Bash, funções e dependências das <strong>65 etapas</strong> sem instalar nada nem solicitar sudo. <code>--plan</code> mostra um preset sem executar. Há também <code>--doctor-json</code> para relatórios.</p><div class="code-panel"><pre><code>{doctor}</code></pre><button type="button" data-copy={doctor}>Copiar</button></div><p>Os sete presets são <code>minimal</code>, <code>desktop</code>, <code>i3</code>, <code>retro</code>, <code>workstation</code>, <code>gaming</code> e <code>full</code>. O preset inicial é <code>minimal</code>. O preset <code>i3</code> combina o WM i3 com XLibre. O novo preset <code>retro</code> traz Xfce e Chicago95 sem substituir a sessão existente. O preset <code>full</code> precisa ser selecionado explicitamente e inclui opções avançadas como Bedrock.</p></section>
       <section class="card doc-card"><p class="section-kicker">04 / PERSONALIZAR</p><h2>Abra a TUI</h2><p>Escolha etapas, pesquise por nome ou descrição, revise dependências e confirme manualmente a execução.</p><div class="code-panel"><pre><code>{openTui}</code></pre><button type="button" data-copy={openTui}>Copiar</button></div><p>Para explorar a interface em modo de simulação, use <code>python3 DarfinOSInstallScript-TUI.py --local --dry-run</code>.</p><p>Atalhos: <code>L</code> Labs, <code>/</code> busca, <code>O</code> presets, <code>C</code> diagnóstico, <code>V</code> auditoria, <code>B</code> prévia de pacotes, <code>Z</code> recuperação e <code>R</code> revisão. Para rodar o Bash sem TUI, consulte <code>--list</code> e <code>--only</code>.</p></section>
